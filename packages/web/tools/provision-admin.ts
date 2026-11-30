@@ -1,0 +1,12 @@
+import { eq } from 'drizzle-orm';
+import { hashPassword } from 'better-auth/crypto';
+import { db } from '../src/api/database';
+import { account, user } from '../src/api/database/schema';
+const email = process.env.SALIMA_ADMIN_EMAIL?.trim().toLowerCase();
+const password = process.env.SALIMA_ADMIN_PASSWORD;
+if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password || password.length < 12 || password.length > 128) throw new Error('Renseignez une adresse valide et un mot de passe de 12 à 128 caractères.');
+const [existing] = await db.select({id:user.id}).from(user).where(eq(user.email,email));
+if (existing) throw new Error('Cette adresse existe déjà; vérifiez son identité avant tout changement de rôle.');
+const id = crypto.randomUUID();
+await db.batch([db.insert(user).values({id,email,name:'Gérante SALIMA SHOP',emailVerified:false,role:'admin'}),db.insert(account).values({id:crypto.randomUUID(),userId:id,accountId:id,providerId:'credential',password:await hashPassword(password)})]);
+console.log('Compte administrateur créé.');

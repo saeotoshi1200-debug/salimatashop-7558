@@ -1,0 +1,10 @@
+export const shopPhone = '+225 05 05 12 26 16';
+export const shopAddress = 'Marché Abobote';
+export const whatsapp = (message?: string) => `https://wa.me/2250505122616${message ? `?text=${encodeURIComponent(message)}` : ''}`;
+export const mapUrl = 'https://www.google.com/maps/search/?api=1&query=March%C3%A9%20Abobote%2C%20Abobo%2C%20Abidjan%2C%20C%C3%B4te%20d%27Ivoire';
+export const statuses = ['received','confirmed','preparing','ready','completed','cancelled'] as const;
+export type OrderStatus = typeof statuses[number];
+export const statusLabels: Record<OrderStatus,string> = {received:'En attente de confirmation',confirmed:'Confirmée',preparing:'En préparation',ready:'Prête',completed:'Terminée',cancelled:'Annulée'};
+export const statusDetails: Record<OrderStatus,string> = {received:'La boutique n’a pas encore confirmé la commande. Vous pouvez la contacter sur WhatsApp avec votre référence.',confirmed:'La boutique a confirmé votre commande.',preparing:'La boutique prépare vos articles.',ready:'Votre commande est prête. Contactez la boutique pour convenir du retrait ou de la livraison.',completed:'Cette commande est terminée.',cancelled:'Cette commande a été annulée. Contactez la boutique si vous avez une question.'};
+export const statusNext: Record<OrderStatus,OrderStatus[]> = {received:['confirmed','cancelled'],confirmed:['preparing','ready','completed','cancelled'],preparing:['ready','completed','cancelled'],ready:['completed','cancelled'],completed:[],cancelled:[]};
+export const shopDate = (timestamp:number) => new Intl.DateTimeFormat('fr-CI',{dateStyle:'medium',timeStyle:'short',timeZone:'Africa/Abidjan'}).format(timestamp);
